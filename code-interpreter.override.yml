@@ -1,0 +1,37 @@
+services:
+  api:
+    container_name: !reset null
+    ports: !reset []
+    environment:
+      LOCAL_MODE: "true"
+    networks:
+      default: {}
+      librechat:
+        aliases:
+          - playground-code-api
+
+  file_server:
+    container_name: !reset null
+    ports: !reset []
+
+  minio:
+    image: pgsty/silo:latest
+    container_name: !reset null
+    ports: !reset []
+
+  redis:
+    container_name: !reset null
+    ports: !reset []
+
+  sandbox-runner:
+    container_name: !reset null
+    ports: !reset []
+
+  tool_call_server:
+    container_name: !reset null
+    ports: !reset []
+
+networks:
+  librechat:
+    external: true
+    name: librechatplayground_default

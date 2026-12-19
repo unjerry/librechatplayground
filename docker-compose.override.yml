@@ -1,0 +1,6 @@
+services:
+  api:
+    ports: !override
+      - "127.0.0.1:3081:3080"
+    volumes:
+      - ../librechat.yaml:/app/librechat.yaml:ro

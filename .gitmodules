@@ -1,3 +1,6 @@
 [submodule "LibreChat"]
 	path = LibreChat
 	url = https://github.com/LibreChat-AI/LibreChat.git
+[submodule "code-interpreter"]
+	path = code-interpreter
+	url = https://github.com/LibreChat-AI/code-interpreter.git
