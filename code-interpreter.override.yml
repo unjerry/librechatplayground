@@ -1,5 +1,7 @@
 services:
   api:
+    build: !reset null
+    image: ghcr.io/librechat-ai/code-interpreter-api:${CODEAPI_IMAGE_TAG}
     container_name: !reset null
     ports: !reset []
     environment:
@@ -10,7 +12,34 @@ services:
         aliases:
           - playground-code-api
 
+  service-worker:
+    build: !reset null
+    image: ghcr.io/librechat-ai/code-interpreter-worker:${CODEAPI_IMAGE_TAG}
+    container_name: !reset null
+    environment:
+      LOCAL_MODE: "true"
+
   file_server:
+    build: !reset null
+    image: ghcr.io/librechat-ai/code-interpreter-file-server:${CODEAPI_IMAGE_TAG}
+    container_name: !reset null
+    ports: !reset []
+
+  egress_gateway:
+    build: !reset null
+    image: ghcr.io/librechat-ai/code-interpreter-egress-gateway:${CODEAPI_IMAGE_TAG}
+    container_name: !reset null
+    ports: !reset []
+
+  tool_call_server:
+    build: !reset null
+    image: ghcr.io/librechat-ai/code-interpreter-tool-call-server:${CODEAPI_IMAGE_TAG}
+    container_name: !reset null
+    ports: !reset []
+
+  sandbox-runner:
+    build: !reset null
+    image: ghcr.io/librechat-ai/code-interpreter-sandbox-runner:${CODEAPI_IMAGE_TAG}
     container_name: !reset null
     ports: !reset []
 
@@ -20,14 +49,6 @@ services:
     ports: !reset []
 
   redis:
-    container_name: !reset null
-    ports: !reset []
-
-  sandbox-runner:
-    container_name: !reset null
-    ports: !reset []
-
-  tool_call_server:
     container_name: !reset null
     ports: !reset []
 

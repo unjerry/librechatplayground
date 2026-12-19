@@ -2,5 +2,10 @@ services:
   api:
     ports: !override
       - "127.0.0.1:3081:3080"
+
     volumes:
       - ../librechat.yaml:/app/librechat.yaml:ro
+
+    environment:
+      LIBRECHAT_CODE_BASEURL: "http://playground-code-api-1:3112/v1"
+      LIBRECHAT_CODE_API_KEY: "local-dev"
